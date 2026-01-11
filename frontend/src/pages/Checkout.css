@@ -1,0 +1,227 @@
+.checkout-page {
+    padding: var(--spacing-3xl) 0;
+    padding-top: 100px;
+    min-height: 100vh;
+}
+
+.checkout-title {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: var(--spacing-2xl);
+}
+
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.form-section {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+
+.form-section h2 {
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.payment-option:hover {
+    border-color: var(--primary);
+    background: var(--bg-secondary);
+}
+
+.payment-option input[type="radio"] {
+    cursor: pointer;
+}
+
+.payment-option input:checked~.payment-option-content {
+    color: var(--primary);
+}
+
+.payment-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.payment-option-content span {
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+}
+
+.place-order-btn {
+    width: 100%;
+}
+
+.order-summary-sidebar {
+    position: sticky;
+    top: 100px;
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    height: fit-content;
+}
+
+.order-summary-sidebar h2 {
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.5rem;
+}
+
+.summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.summary-item {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.item-emoji {
+    font-size: 2rem;
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.item-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.item-quantity {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    margin: 0;
+}
+
+.item-price {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.summary-totals {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+}
+
+.summary-row.total {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.summary-row .free {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.summary-divider {
+    height: 1px;
+    background: var(--border);
+    margin: var(--spacing-sm) 0;
+}
+
+.order-success {
+    text-align: center;
+    padding: var(--spacing-3xl);
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    max-width: 600px;
+    margin: var(--spacing-3xl) auto;
+}
+
+.success-icon {
+    color: var(--success);
+    margin-bottom: var(--spacing-xl);
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.order-success h1 {
+    color: var(--success);
+    margin-bottom: var(--spacing-md);
+}
+
+.order-success p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.redirect-message {
+    color: var(--text-tertiary);
+    font-style: italic;
+    margin-top: var(--spacing-lg);
+}
+
+@media (max-width: 1024px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary-sidebar {
+        position: static;
+    }
+}
